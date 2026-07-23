@@ -1,0 +1,27 @@
+name: C++ tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S engine -B engine/build
+
+      - name: Build
+        run: cmake --build engine/build --config Release
+
+      - name: Run tests
+        run: ctest --test-dir engine/build --output-on-failure --build-config Release

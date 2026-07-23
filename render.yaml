@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: odysseus-market-engine
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/market/snapshot

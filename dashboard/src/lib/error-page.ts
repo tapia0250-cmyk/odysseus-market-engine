@@ -1,0 +1,3 @@
+export function renderErrorPage(): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>This page didn't load</title><style>body{font:15px/1.5 system-ui;background:#0b0b0a;color:#f6f1e7;display:grid;place-items:center;min-height:100vh;margin:0;padding:1.5rem}.card{max-width:28rem;text-align:center}.primary{background:#d6a94b;color:#111;border:0;border-radius:.375rem;padding:.6rem 1rem;cursor:pointer}</style></head><body><main class="card"><h1>This page didn't load</h1><p>Please refresh and try again.</p><button class="primary" onclick="location.reload()">Refresh</button></main></body></html>`;
+}

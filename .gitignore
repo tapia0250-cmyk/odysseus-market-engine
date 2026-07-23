@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.env
+*.exe
+*.obj
+*.pdb
+engine/build/
+dashboard/node_modules/
+dashboard/.output/
+dashboard/tsconfig.tsbuildinfo
