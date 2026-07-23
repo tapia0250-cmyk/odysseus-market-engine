@@ -87,7 +87,9 @@ class OrderBook {
     out << "{\"bids\":"; write_levels(out, bids_); out << ",\"asks\":"; write_levels(out, asks_);
     out << ",\"trades\":[";
     bool first = true;
+    std::size_t emitted_trades = 0;
     for (const auto& trade : trades_) {
+      if (emitted_trades++ >= kMaxSnapshotTrades) break;
       if (!first) out << ',';
       first = false;
       out << "{\"id\":\"trd_" << trade.id << "\",\"price\":" << price_string(trade.price_ticks)
@@ -111,9 +113,10 @@ class OrderBook {
   using AskLevels = std::map<std::int64_t, std::deque<Order>>;
   BidLevels bids_;
   AskLevels asks_;
-  // Keep snapshots compact enough for a single WebSocket message while
-  // retaining a useful live tape for the dashboard.
-  static constexpr std::size_t kMaxTradeHistory = 100;
+  // Retain the full bounded tape for engine consumers, but keep the
+  // dashboard snapshot compact enough for a single WebSocket message.
+  static constexpr std::size_t kMaxTradeHistory = 1'000;
+  static constexpr std::size_t kMaxSnapshotTrades = 100;
   std::deque<Trade> trades_;
   std::deque<std::uint64_t> latencies_ns_;
   std::uint64_t next_order_id_{1}, next_trade_id_{1}, next_sequence_{1};
