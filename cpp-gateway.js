@@ -41,7 +41,23 @@ function command(line) {
 }
 function send(socket, payload) {
   const data = Buffer.from(JSON.stringify(payload));
-  const header = data.length < 126 ? Buffer.from([0x81, data.length]) : Buffer.from([0x81, 126, data.length >> 8, data.length & 255]);
+  // Encode the complete WebSocket payload length. The trade tape grows over
+  // time, so a two-byte length can eventually wrap and make browsers parse
+  // truncated JSON frames as independent messages.
+  let header;
+  if (data.length < 126) {
+    header = Buffer.from([0x81, data.length]);
+  } else if (data.length <= 0xffff) {
+    header = Buffer.alloc(4);
+    header[0] = 0x81;
+    header[1] = 126;
+    header.writeUInt16BE(data.length, 2);
+  } else {
+    header = Buffer.alloc(10);
+    header[0] = 0x81;
+    header[1] = 127;
+    header.writeBigUInt64BE(BigInt(data.length), 2);
+  }
   socket.write(Buffer.concat([header, data]));
 }
 async function broadcast(snapshot) {
