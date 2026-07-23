@@ -111,7 +111,9 @@ class OrderBook {
   using AskLevels = std::map<std::int64_t, std::deque<Order>>;
   BidLevels bids_;
   AskLevels asks_;
-  static constexpr std::size_t kMaxTradeHistory = 1'000;
+  // Keep snapshots compact enough for a single WebSocket message while
+  // retaining a useful live tape for the dashboard.
+  static constexpr std::size_t kMaxTradeHistory = 100;
   std::deque<Trade> trades_;
   std::deque<std::uint64_t> latencies_ns_;
   std::uint64_t next_order_id_{1}, next_trade_id_{1}, next_sequence_{1};
