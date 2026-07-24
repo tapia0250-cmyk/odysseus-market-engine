@@ -6,6 +6,8 @@
 
 **[Open the live demo](https://odysseus-market-engine.onrender.com)**
 
+> The free live environment may need a few seconds to wake after a period of inactivity.
+
 <p align="center">
   <img src="docs/odysseus-logo.gif" alt="Odysseus animated logo" width="420" />
 </p>

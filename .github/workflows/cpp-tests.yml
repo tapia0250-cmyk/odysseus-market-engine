@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Render builds the Docker image on Linux; keep the required CI gate
-        # aligned with that production toolchain.
-        os: [ubuntu-latest]
+        # Keep the portable C++ core verified on the three platforms
+        # documented as supported by the project.
+        os: [ubuntu-latest, macos-latest, windows-latest]
 
     steps:
       - name: Check out repository
